@@ -20,7 +20,7 @@ button,.btn{font:inherit;font-weight:600;min-height:48px;padding:8px 16px;border
 button:disabled{opacity:.5;cursor:default}:focus-visible{outline:3px solid var(--a);outline-offset:3px}.btn:focus-within{outline:3px solid var(--a);outline-offset:3px}
 .btn input{position:absolute;opacity:0;width:1px;height:1px}
 #see{min-height:56px;font-size:19px}#msg0:empty{display:none}#cv{display:block;width:min(100%,360px,calc(76vh*.5625));aspect-ratio:9/16;margin:auto;border-radius:18px;box-shadow:0 0 0 2px color-mix(in srgb,var(--ink) 30%,transparent)}
-.act{display:grid;grid-template-columns:1fr 1fr;gap:8px;max-width:360px;margin:14px auto 0}#msg{max-width:360px;margin:10px auto 0;min-height:1.6em}
+.act button{padding-inline:8px;white-space:nowrap}.act{display:grid;grid-template-columns:1fr 1fr;gap:8px;max-width:360px;margin:14px auto 0}#msg{max-width:360px;margin:10px auto 0;min-height:1.6em}
 #inv{max-width:360px;margin:12px auto 0;padding:16px;border-radius:14px;background:color-mix(in srgb,var(--ink) 12%,transparent);display:grid;gap:10px}#pic{display:block;width:min(100%,360px);margin:12px auto 0;border-radius:18px}
 small{font-size:15px;line-height:1.6;display:block;max-width:36em;opacity:.88}a{color:inherit}
 @media(min-width:800px){main{max-width:560px}main:has(#pre:not([hidden])){max-width:980px;grid-template-columns:1fr 380px;align-items:start;padding-top:48px;gap:56px}.pre{position:sticky;top:24px;grid-row:1/3;grid-column:2}}
@@ -34,7 +34,7 @@ small{font-size:15px;line-height:1.6;display:block;max-width:36em;opacity:.88}a{
 <fieldset><legend>รูปของคุณ (ไม่ใส่ก็ได้)</legend><div class="row"><label class="btn"><input type="file" id="ph" accept="image/*"><span id="pl">เลือกรูป</span></label><button type="button" id="px" hidden>เอารูปออก</button></div><div id="zm" hidden><div class="row"><button type="button" id="r0" aria-pressed="true">เต็มการ์ด</button><button type="button" id="r1" aria-pressed="false">ในเลข 0</button></div><label for="z">ซูมรูป</label><input type="range" id="z" min="1" max="4" step=".05" value="1"><label for="yo">เลื่อนขึ้นลง</label><input type="range" id="yo" min="0" max="1" step=".01" value=".3"><label for="xo">เลื่อนซ้ายขวา</label><input type="range" id="xo" min="0" max="1" step=".01" value=".5"></div></fieldset>
 <fieldset><legend>พื้นการ์ด</legend><div class="row"><button type="button" id="t0" aria-pressed="true">เข้ม</button><button type="button" id="t1" aria-pressed="false">สว่าง</button></div></fieldset><button type="button" class="go" id="see">ดูปี 2570 ของฉัน</button><p id="msg0" role="status"></p></form></section>
 <section class="pre" id="pre" hidden><canvas id="cv" width="1080" height="1920" role="img" aria-label="ตัวอย่างการ์ดปีใหม่"></canvas>
-<div class="act"><button class="go" id="sp">บันทึกรูป</button><button class="go" id="sv">บันทึกคลิป</button><button id="nx">เปลี่ยนคำ</button><button id="rp">เล่นอีกครั้ง</button></div><p id="msg" role="status"></p><div id="inv" hidden><b>อยากให้เพื่อนกดมาเล่นได้ แปะลิงก์ในสตอรี่</b><button type="button" id="cp">คัดลอกลิงก์</button><span>ใน IG กดไอคอนสติกเกอร์ เลือก "ลิงก์" แล้ววาง</span></div><img id="pic" alt="การ์ดปีใหม่ของคุณ" hidden></section>
+<div class="act"><button class="go" id="sp">บันทึกรูป</button><button class="go" id="sv">บันทึกคลิป 15 วิ</button><button id="nx">เปลี่ยนคำ</button><button id="rp">เล่นอีกครั้ง</button></div><p id="msg" role="status"></p><div id="inv" hidden><b>อยากให้เพื่อนกดมาเล่นได้ แปะลิงก์ในสตอรี่</b><button type="button" id="cp">คัดลอกลิงก์</button><span>ใน IG กดไอคอนสติกเกอร์ เลือก "ลิงก์" แล้ววาง</span></div><img id="pic" alt="การ์ดปีใหม่ของคุณ" hidden></section>
 <section><small>ชื่อ วันเกิด และรูปอยู่ในเครื่องคุณเท่านั้น ไม่ถูกส่งไปไหน<span id="cnt" hidden> เว็บนับแค่จำนวนคนเข้า มาจากไหน และกดปุ่มอะไร ผ่าน GoatCounter ไม่ใช้คุกกี้</span><br>สีและเลขมาจากตำราทักษา ตามวันที่เกิด ส่วนคำประจำปีแต่งขึ้นขำ ๆ ไม่ใช่คำทำนาย<br>ผู้ทำเว็บ <a href="https://line.me/R/ti/p/%40293deeqk" target="_blank" rel="noopener">LINE @293deeqk</a></small></section>
 </main>
 <script>/*! mp4-muxer 5.2.2, MIT License, Copyright (c) 2023 Vanilagy */
@@ -1945,7 +1945,7 @@ if (typeof module === "object" && typeof module.exports === "object") Object.ass
 </script><script>
 'use strict';
 const SITE=!self.claude?.use&&location.protocol==='https:'?location.host:'';
-const $=i=>document.getElementById(i),W=1080,H=1920,DUR=6,FPS=30,cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),ez=x=>1-(1-cl(x))**3;
+const $=i=>document.getElementById(i),W=1080,H=1920,DUR=15,FPS=30,cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),ez=x=>1-(1-cl(x))**3;
 /* planets of the ทักษา circle, by their number */
 const PL={1:['แดง','#ef3e42'],2:['เหลือง','#ffd53d'],3:['ชมพู','#ff86bd'],4:['เขียว','#2dbb6c'],5:['ส้ม','#ff8a2a'],6:['ฟ้า','#45b1ff'],7:['ม่วง','#a46cf0'],8:['เทา','#b3bac4']};
 const RING=[1,2,3,4,7,5,8,6],DAY=['อาทิตย์','จันทร์','อังคาร','พุธ','พฤหัสบดี','ศุกร์','เสาร์','พุธกลางคืน'];
@@ -1968,19 +1968,19 @@ function draw(cv,t){const x=cv.getContext('2d'),I=info(),bg=BG[I.p][+S.light],in
   const rise=(a,f)=>{const p=ez((t-a)/.6);if(p<=0)return;x.save();x.globalAlpha=p;x.translate(0,(1-p)*46);f();x.restore()};
   const full=S.photo&&!S.ring,place=(ph,w,h,k)=>{const s=Math.max(w/ph.width,h/ph.height)*$('z').value*k,a=ph.width*s,b=ph.height*s;x.drawImage(ph,-(a-w)*$('xo').value,-(b-h)*$('yo').value,a,b)};
   if(full){const PH=1210,fade=(y0,y1,st)=>{const g=x.createLinearGradient(0,y0,0,y1);for(const [o,a] of st)g.addColorStop(o,bg+Math.round(a*255).toString(16).padStart(2,'0'));x.fillStyle=g;x.fillRect(0,Math.min(y0,y1),W,Math.abs(y1-y0))};
-    x.save();x.beginPath();x.rect(0,0,W,PH);x.clip();place(S.photo,W,PH,1+.07*(1-ez(t/3)));x.restore();fade(0,330,[[0,.9],[.6,.62],[1,0]]);fade(PH-420,PH+2,[[0,0],[.5,.6],[.85,.96],[1,1]])}
-  rise(0,()=>put('ปีใหม่นี้ของ '+I.name,L,212,62,600));
-  [[2,0,0],[5,1,0],[7,0,1],[0,1,1]].forEach(([d,cx,cy],i)=>{const [P,len]=DP[d],p=ez((t-.25-i*.32)/1.15),c=[0,1,2].map(k=>C[(k+i)%3]);if(p<=0)return;
+    x.save();x.beginPath();x.rect(0,0,W,PH);x.clip();place(S.photo,W,PH,1+.12*(1-cl(t/DUR)));x.restore();fade(0,330,[[0,.9],[.6,.62],[1,0]]);fade(PH-420,PH+2,[[0,0],[.5,.6],[.85,.96],[1,1]])}
+  rise(-1,()=>put('ปีใหม่นี้ของ '+I.name,L,212,62,600));
+  [[2,0,0],[5,1,0],[7,0,1],[0,1,1]].forEach(([d,cx,cy],i)=>{const [P,len]=DP[d],p=ez((t+.25-i*.5)/1.5),c=[0,1,2].map(k=>C[(k+i)%3]);if(p<=0)return;
     x.save();if(full){x.translate(L+i*227,972);x.scale(.5,.5)}else x.translate(L+cx*460,262+cy*462);
-    if(d===0){const q=ez((t-1.9)/.7),ph=!full&&S.photo;x.save();x.translate(m,m);if(ph&&q>0){x.beginPath();x.arc(0,0,126*q,0,7);x.clip();x.translate(-126,-126);place(ph,252,252,1)}
-      else if(q>0){x.lineWidth=15;x.lineCap='round';for(let k=0;k<12;k++){x.save();x.rotate(k*Math.PI/6+(1-q));x.strokeStyle=C[k%3];x.beginPath();x.moveTo(0,-34*q);x.lineTo(0,-(k%2?66:92)*q);x.stroke();x.restore()}}x.restore()}
+    if(d===0){const q=ez((t-3)/.8),ph=!full&&S.photo;x.save();x.translate(m,m);if(ph&&q>0){x.beginPath();x.arc(0,0,126*q,0,7);x.clip();x.translate(-126,-126);place(ph,252,252,1)}
+      else if(q>0){x.lineWidth=15;x.lineCap='round';for(let k=0;k<12;k++){x.save();x.rotate(k*Math.PI/6+(1-q)-(DUR-t)*.3);x.strokeStyle=C[k%3];x.beginPath();x.moveTo(0,-34*q);x.lineTo(0,-(k%2?66:92)*q);x.stroke();x.restore()}}x.restore()}
     x.lineCap='butt';x.lineJoin='round';if(p<1)x.setLineDash([len*p,len*2]);
     for(const [w,f] of [[T,c[0]],[70,bg],[60,c[1]],[34,bg],[24,c[2]]]){x.lineWidth=w;x.strokeStyle=f;x.stroke(P)}
-    const g=(t-2.5-i*.28)/1.3;if(g>0&&g<1){x.setLineDash([90,len*3]);x.lineDashOffset=90-(len+90)*g;x.strokeStyle='#ffffff';x.lineWidth=24;x.stroke(P)}
+    const g0=t-3.6-i*.28,g=t<13.9&&g0>0?g0%3.5/1.5:0;if(g>0&&g<1){x.setLineDash([90,len*3]);x.lineDashOffset=90-(len+90)*g;x.strokeStyle='#ffffff';x.lineWidth=24;x.stroke(P)}
     x.restore()});
-  rise(1.7,()=>put(I.say[0],L-4,1300,112,600));rise(1.95,()=>{put(I.say[1],L,1390,46);put(I.say[2],L,1450,46)});
-  [['เงิน','money'],['งาน','work'],['ผู้ใหญ่อุปถัมภ์','help']].forEach(([h,k],i)=>{const n=I.tk[k],[nm,co]=PL[n],p=ez((t-2.3-i*.16)/.5);if(p<=0)return;const X=L+i*280;x.save();x.globalAlpha=p;x.beginPath();x.arc(X+50,1536,50*(.6+.4*p),0,7);x.fillStyle=co;x.fill();put(String(n),X+50,1558,62,600,99,lum(co)>.5?'#17181a':'#fff','center');put(h,X+116,1527,34,400,i<2?160:244);put('สี'+nm,X+116,1572,40,600,160);x.restore()});
-  rise(2.8,()=>{put(`เกิดวัน${I.day}  เลี่ยงสี${PL[I.tk.avoid][0]}`,L,1732,34);put('ผู้ทำเว็บ LINE @293deeqk',L,1780,30);put('เล่นบ้างที่ '+(SITE||'(ชื่อเว็บขึ้นตรงนี้)'),L,1668,50,600)})}
+  rise(3.2,()=>put(I.say[0],L-4,1294,112,600));x.font="400 60px Mitr,'Noto Sans Thai',sans-serif";const sz=60*Math.min(1,900/Math.max(...I.say.slice(1).map(q=>x.measureText(q).width)));rise(4.4,()=>put(I.say[1],L,1390,sz));rise(6,()=>put(I.say[2],L,1466,sz));
+  [['เงิน','money'],['งาน','work'],['ผู้ใหญ่อุปถัมภ์','help']].forEach(([h,k],i)=>{const n=I.tk[k],[nm,co]=PL[n],p=ez((t-7.6-i*.5)/.5);if(p<=0)return;const X=L+i*280;x.save();x.globalAlpha=p;x.beginPath();x.arc(X+50,1564,50*(.6+.4*p),0,7);x.fillStyle=co;x.fill();put(String(n),X+50,1586,62,600,99,lum(co)>.5?'#17181a':'#fff','center');put(h,X+116,1555,34,400,i<2?160:244);put('สี'+nm,X+116,1600,40,600,160);x.restore()});
+  rise(9.4,()=>{put(`เกิดวัน${I.day}  เลี่ยงสี${PL[I.tk.avoid][0]}`,L,1752,34);put('ผู้ทำเว็บ LINE @293deeqk',L,1798,30);put('เล่นบ้างที่ '+(SITE||'(ชื่อเว็บขึ้นตรงนี้)'),L,1692,50,600)})}
 /* page */
 let t0=0,raf=0,busy=false,dl=null;const cv=$('cv'),calm=matchMedia('(prefers-reduced-motion:reduce)').matches,inC=!!self.claude?.use;if(inC)self.claude.use('downloads').then(d=>dl=d).catch(()=>{});
 const theme=()=>{const I=info(),s=document.documentElement.style,a=PL[I.tk.money][1];s.setProperty('--bg',BG[I.p][+S.light]);s.setProperty('--ink',S.light?BG[I.p][0]:'#fff4e2');s.setProperty('--a',a);s.setProperty('--on',lum(a)>.42?'#17181a':'#fff');$('wed').hidden=!(I.b&&I.w===3);cv.setAttribute('aria-label',`การ์ดปีใหม่ของ ${I.name}: ${I.say.join(' ')}`)};
@@ -2001,7 +2001,7 @@ async function save(b,name){try{if(inC){if(!dl)throw 0;await dl.save({filename:n
 $('cp').onclick=async()=>{const u=location.origin+location.pathname+'?from=story';try{await navigator.clipboard.writeText(u);$('cp').textContent='คัดลอกแล้ว'}catch{$('cp').textContent=u}hit('link-copied','คัดลอกลิงก์');setTimeout(()=>$('cp').textContent='คัดลอกลิงก์',6e3)};
 const lock=v=>{busy=v;for(const e of document.querySelectorAll('button,input,select'))e.disabled=v};
 $('sp').onclick=async()=>{if(!ready())return;still();const b=await new Promise(r=>cv.toBlob(r,'image/png'));$('pic').src=URL.createObjectURL(b);hit('picture-saved','กดบันทึกรูป');const ok=await save(b,'newyear-2570.png');$('pic').hidden=ok&&!matchMedia('(pointer:coarse)').matches;$('msg').textContent=ok?'ถ้ารูปยังไม่ลงเครื่อง แตะค้างที่รูปด้านล่างเพื่อบันทึก':'บันทึกไม่สำเร็จ แตะค้างที่รูปด้านล่างแทน';if($('pic').hidden)$('msg').textContent='บันทึกรูปแล้ว'};
-async function codec(){if(!self.VideoEncoder)return null;for(const [w,h] of [[1080,1920],[720,1280]])for(const c of ['avc1.640028','avc1.4d0028','avc1.42e028','avc1.42001f']){const g={codec:c,width:w,height:h,bitrate:w>1000?8e6:4e6,framerate:FPS,avc:{format:'avc'}};try{if((await VideoEncoder.isConfigSupported(g)).supported)return g}catch{}}return null}
+async function codec(){if(!self.VideoEncoder)return null;for(const [w,h] of [[1080,1920],[720,1280]])for(const c of ['avc1.640028','avc1.4d0028','avc1.42e028','avc1.42001f']){const g={codec:c,width:w,height:h,bitrate:w>1000?6e6:3e6,framerate:FPS,avc:{format:'avc'}};try{if((await VideoEncoder.isConfigSupported(g)).supported)return g}catch{}}return null}
 async function movie(on){const g=await codec();if(!g)throw 'no';const c=document.createElement('canvas');c.width=g.width;c.height=g.height;const mux=new Mp4Muxer.Muxer({target:new Mp4Muxer.ArrayBufferTarget,video:{codec:'avc',width:g.width,height:g.height,frameRate:FPS},fastStart:'in-memory'});let err;const enc=new VideoEncoder({output:(a,b)=>mux.addVideoChunk(a,b),error:e=>err=e});enc.configure(g);const n=DUR*FPS;
   for(let i=0;i<n;i++){if(err)throw err;draw(c,i/FPS);const f=new VideoFrame(c,{timestamp:Math.round(i*1e6/FPS),duration:Math.round(1e6/FPS)});enc.encode(f,{keyFrame:i%60===0});f.close();while(enc.encodeQueueSize>4)await new Promise(r=>setTimeout(r,4));if(i%5===0){on(i/n);await new Promise(r=>setTimeout(r))}}
   await enc.flush();if(err)throw err;enc.close();mux.finalize();return new Blob([mux.target.buffer],{type:'video/mp4'})}
